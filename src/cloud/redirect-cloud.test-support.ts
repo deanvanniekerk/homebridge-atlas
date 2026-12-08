@@ -11,7 +11,7 @@ export function redirectCloud(origin) {
   }
   const original = https.request;
   https.request = (url, options, callback) => {
-    if (!(url instanceof URL) || url.origin !== 'https://www.riscocloud.com') {
+    if (!(url instanceof URL) || url.origin !== 'https://rcapi.riscocloud.com') {
       throw new Error('Unexpected HTTPS destination in isolated fake-cloud host.');
     }
     return http.request(new URL(url.pathname + url.search, destination), options, callback);

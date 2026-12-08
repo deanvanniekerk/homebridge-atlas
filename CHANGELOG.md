@@ -2,6 +2,12 @@
 
 Release notes for `homebridge-atlas` live here. The release workflow publishes the section matching `package.json` to GitHub, so the npm package, tag and GitHub release all use the same version and notes.
 
+## [1.0.4] - 2026-12-08
+
+### Fixed
+
+- Use RISCO Cloud's new API address, `https://rcapi.riscocloud.com`. RISCO retires the old `https://www.riscocloud.com/webapi` address on 15 January 2027, after which earlier versions can no longer reach the panel.
+
 ## [1.0.3] - 2026-09-22
 
 ### Changed

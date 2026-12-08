@@ -22,6 +22,7 @@
   - Additional fields present: zone `trouble`, `part`, `partAssocMask`; partition `readyState`, `groups`, `lastArmFailReasons`; status `systemReady`, `armNotAllowed`, `disarmNotAllowed`, `acLost`, `batteryLow`, `trouble`; state `isOnline`, `lastStatusUpdate`. Their value semantics are not yet decoded.
   - 27 accessories registered (1 Security System, 16 motion, 10 contact sensors).
 - 2026-09-15: `GET /webapi/api/wuws/site/0/ControlPanel/sse/connect` without credentials returned `401 Unauthorized` with `WWW-Authenticate: Bearer` and a plain-text body, confirming the push endpoint exists.
+- 2026-12-08: RISCO announced that `https://www.riscocloud.com/webapi` retires on 15 January 2027 in favor of `https://rcapi.riscocloud.com` with the same paths. Without credentials, the new origin answered `POST /api/auth/login` and `GET /api/wuws/site/0/ControlPanel/sse/connect` exactly as the old one did (HTTP 200 with the `status: 500` envelope, and `401` with `WWW-Authenticate: Bearer`).
 - 2026-09-15, `0.1.0-alpha.2` push on the owner's account:
   - The stream connected 2 s after start and delivered a `runtimeUpdate` immediately after opening; `IsOffline` was false and `lastStatusUpdate` was ISO UTC.
   - Opening and closing the front door produced two further `runtimeUpdate` events. Both refreshes read the cloud cache with no panel escalation; push-to-state latency was 535 ms.

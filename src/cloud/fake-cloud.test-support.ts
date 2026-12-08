@@ -88,9 +88,9 @@ export function riscoRoutes(overrides: Partial<Record<string, RouteHandler>> = {
 }
 
 export function routeOf(path: string): string {
-  if (path === '/webapi/api/auth/login') return 'login';
-  if (path === '/webapi/api/wuws/site/GetAll') return 'sites';
-  if (/^\/webapi\/api\/wuws\/site\/\d+\/Login$/.test(path)) return 'siteLogin';
+  if (path === '/api/auth/login') return 'login';
+  if (path === '/api/wuws/site/GetAll') return 'sites';
+  if (/^\/api\/wuws\/site\/\d+\/Login$/.test(path)) return 'siteLogin';
   if (/\/ControlPanel\/GetState$/.test(path)) return 'state';
   if (/\/ControlPanel\/PartArm$/.test(path)) return 'arm';
   if (/\/ControlPanel\/sse\/connect(\?|$)/.test(path)) return 'events';

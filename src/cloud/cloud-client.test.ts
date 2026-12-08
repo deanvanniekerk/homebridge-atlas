@@ -30,7 +30,7 @@ test('concurrent reads share one three-stage login and send the mobile API contr
   });
   assert.equal(server.calls[0].authorization, undefined);
   assert.equal(server.calls[1].authorization, 'Bearer synthetic-token');
-  assert.equal(server.calls[2].path, `/webapi/api/wuws/site/${siteId}/Login`);
+  assert.equal(server.calls[2].path, `/api/wuws/site/${siteId}/Login`);
   assert.deepEqual(server.calls[2].body, { languageId: 'en', pinCode: credentials.pin });
   assert.deepEqual(server.calls[3].body, { fromControlPanel: true, sessionToken: sessionId });
 });
