@@ -20,8 +20,8 @@ export interface Session {
 /** Vendor `armedState` values accepted by `ControlPanel/PartArm`. */
 export type ArmTarget = 'disarmed' | 'partial' | 'armed';
 
-const vendorOrigin = 'https://www.riscocloud.com';
-const prefix = '/webapi/api/';
+const vendorOrigin = 'https://rcapi.riscocloud.com';
+const prefix = '/api/';
 
 export const paths = {
   login: `${prefix}auth/login`,

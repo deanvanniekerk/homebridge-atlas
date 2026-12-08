@@ -16,13 +16,13 @@ The source layout and conventions are documented in [Project structure](PROJECT_
 
 ## Transport
 
-The vendor origin is `https://www.riscocloud.com`, the RISCO Cloud mobile API used by the Atlas24 and iRISCO apps. All calls are JSON `POST`s.
+The vendor origin is `https://rcapi.riscocloud.com`, the RISCO Cloud mobile API used by the Atlas24 and iRISCO apps. All calls are JSON `POST`s. It replaces `https://www.riscocloud.com/webapi`, which RISCO retires on 15 January 2027; paths are unchanged apart from dropping the `/webapi` prefix.
 
-1. `/webapi/api/auth/login` with `{ userName, password }` → `response.accessToken`.
-2. `/webapi/api/wuws/site/GetAll` (Bearer) → sites `[{ id, name }]`. The configured `siteId` is required when more than one site is visible.
-3. `/webapi/api/wuws/site/{siteId}/Login` with `{ languageId: "en", pinCode }` → `response.sessionId`.
-4. `/webapi/api/wuws/site/{siteId}/ControlPanel/GetState` with `{ fromControlPanel, sessionToken }` → `response.state.status.{ partitions, zones }`.
-5. `/webapi/api/wuws/site/{siteId}/ControlPanel/PartArm` with `{ partitions: [{ id, armedState }], fromControlPanel: true, sessionToken }`; `armedState` 1 = disarm, 2 = partial, 3 = arm.
+1. `/api/auth/login` with `{ userName, password }` → `response.accessToken`.
+2. `/api/wuws/site/GetAll` (Bearer) → sites `[{ id, name }]`. The configured `siteId` is required when more than one site is visible.
+3. `/api/wuws/site/{siteId}/Login` with `{ languageId: "en", pinCode }` → `response.sessionId`.
+4. `/api/wuws/site/{siteId}/ControlPanel/GetState` with `{ fromControlPanel, sessionToken }` → `response.state.status.{ partitions, zones }`.
+5. `/api/wuws/site/{siteId}/ControlPanel/PartArm` with `{ partitions: [{ id, armedState }], fromControlPanel: true, sessionToken }`; `armedState` 1 = disarm, 2 = partial, 3 = arm.
 
 Replies are `{ status, errorText, result, response }`. Success requires `status` 200 and a zero or absent `result`. Status 401 means invalid credentials before a token exists and session expiry afterwards. Result 72 means the cloud timed out waiting for the panel; other non-zero results are vendor rejections. Vendor text is never surfaced.
 
@@ -32,7 +32,7 @@ Invalid credentials, a rejected site selection and **any definite rejection of t
 
 ## Push updates
 
-With `updates: "push"` (the default) the coordinator also holds `GET /webapi/api/wuws/site/{siteId}/ControlPanel/sse/connect` open, with the access token as Bearer and the session token as both a `sessionToken` header and query parameter. Without credentials the endpoint answers `401` with `WWW-Authenticate: Bearer`. A `runtimeUpdate` event carries `IsOffline`, `LastStatusUpdate` and `LastEventUpdated`; it says that something changed, not what.
+With `updates: "push"` (the default) the coordinator also holds `GET /api/wuws/site/{siteId}/ControlPanel/sse/connect` open, with the access token as Bearer and the session token as both a `sessionToken` header and query parameter. Without credentials the endpoint answers `401` with `WWW-Authenticate: Bearer`. A `runtimeUpdate` event carries `IsOffline`, `LastStatusUpdate` and `LastEventUpdated`; it says that something changed, not what.
 
 - **On open** the coordinator refreshes state, since changes may have been missed while disconnected.
 - **On an update** with a newer `LastStatusUpdate` it refreshes, coalescing bursts to at least one second between poll starts. The read uses the cloud's cached state (`fromControlPanel: false`) and only asks the panel when the cached `state.lastStatusUpdate` is older than the pushed time. Updates repeating a seen status time need no read. Vendor timestamps without a zone designator are treated as UTC.

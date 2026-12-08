@@ -78,7 +78,7 @@ test('the client opens the site stream with its session and delivers messages un
   assert.deepEqual(seen, ['open', 'runtimeUpdate']);
   const call = server.calls.find((item) => item.route === 'events');
   assert.equal(call.method, 'GET');
-  assert.equal(call.path, `/webapi/api/wuws/site/${siteId}/ControlPanel/sse/connect`);
+  assert.equal(call.path, `/api/wuws/site/${siteId}/ControlPanel/sse/connect`);
   assert.equal(call.authorization, 'Bearer synthetic-token');
   assert.equal(call.sessionToken, sessionId);
   assert.deepEqual(call.query, { sessionToken: sessionId });
